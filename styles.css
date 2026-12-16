@@ -1,0 +1,157 @@
+/* Jejak Tumbuh — gaya bersama (landing + sign-in)
+   Ganti warna & font cukup lewat variabel di :root */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap");
+
+:root {
+  --ink: #16213e;
+  --ink-soft: #24335a;
+  --blue: #2f6f9f;
+  --sun: #f2b134;
+  --sun-deep: #b97a00;
+  --paper: #f7f9fc;
+  --white: #ffffff;
+  --line: #d9e2ec;
+  --muted: #55627a;
+  --danger: #b42318;
+  --radius: 10px;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --wrap: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+.wrap { width: min(var(--wrap), 100% - 2.5rem); margin-inline: auto; }
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font: 700 1rem var(--font-body);
+  padding: .8rem 1.4rem; border-radius: var(--radius);
+  border: 2px solid transparent; cursor: pointer; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.btn-primary { background: var(--ink); color: var(--white); }
+.btn-primary:hover { background: var(--ink-soft); }
+.btn-ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--white); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+/* ---------- Header ---------- */
+.site-header { border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 10; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: .9rem; }
+.brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+.brand-mark { width: 40px; height: 40px; flex: none; }
+.brand-name { font: 700 1.15rem var(--font-display); display: block; line-height: 1.1; }
+.brand-org { font-size: .85rem; color: var(--muted); display: block; }
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 700; }
+.hero h1 span { display: block; color: var(--blue); }
+.hero .lead { margin-top: 1.25rem; font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+.hero .cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-art { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem 1.5rem 1rem; }
+.hero-art figcaption { margin-top: .75rem; font-size: .95rem; color: var(--muted); }
+.bar { transform-origin: bottom; transform-box: fill-box; animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
+.bar:nth-child(2) { animation-delay: .08s; } .bar:nth-child(3) { animation-delay: .16s; }
+.bar:nth-child(4) { animation-delay: .24s; } .bar:nth-child(5) { animation-delay: .32s; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* ---------- Statistik ---------- */
+.section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.section-head { max-width: 40rem; margin-bottom: 2rem; }
+.section-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
+.section-head p { margin-top: .6rem; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stat { padding: 1.4rem 1.5rem; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat dt { font-size: .95rem; color: var(--muted); }
+.stat dd { margin: .25rem 0 0; font: 700 2.4rem var(--font-display); }
+
+/* ---------- Filosofi ---------- */
+.philosophy { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+blockquote { margin: 1.25rem 0 0; padding-left: 1.25rem; border-left: 4px solid var(--sun); font-size: 1.2rem; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.pillar { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+.pillar svg { width: 30px; height: 30px; color: var(--blue); }
+.pillar h3 { font-size: 1.25rem; margin: .8rem 0 .4rem; }
+.pillar p { color: var(--muted); font-size: 1rem; }
+
+/* ---------- Dimensi & program (gelap) ---------- */
+.dark { background: var(--ink); color: var(--white); }
+.dark .section-head p, .dark .muted { color: #b8c4dc; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+.dim-list, .program-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.dim-list li { background: var(--ink-soft); border-radius: 8px; padding: .85rem 1.1rem; display: flex; gap: .85rem; align-items: center; }
+.dim-list i { width: 10px; height: 10px; border-radius: 50%; background: var(--sun); flex: none; }
+.program-list { grid-template-columns: 1fr 1fr; }
+.program-list li { border: 1px solid #3a4a74; border-radius: 8px; padding: .85rem 1rem; font-size: .98rem; }
+
+/* ---------- Kegiatan ---------- */
+.events { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.event { border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+.event h3 { font-size: 1.2rem; }
+.event p { margin-top: .4rem; color: var(--muted); font-size: .98rem; }
+.empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; padding: 1.3rem; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1.8rem 0; text-align: center; color: var(--muted); font-size: .95rem; }
+
+/* ---------- Sign-in ---------- */
+.auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-side { background: var(--ink); color: var(--white); padding: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: space-between; }
+.auth-side h1 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); max-width: 28rem; margin-top: auto; }
+.auth-side .note { margin-top: auto; color: #b8c4dc; font-size: .98rem; }
+.auth-main { display: grid; place-items: center; padding: 2rem 1.25rem; background: var(--paper); }
+.auth-card { width: min(420px, 100%); background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(22, 33, 62, .08); }
+.auth-card h2 { font-size: 1.45rem; text-align: center; margin-bottom: 1.5rem; }
+.btn-google { width: 100%; background: var(--white); border-color: var(--line); color: var(--ink); }
+.btn-google:hover { border-color: var(--ink); }
+.divider { display: flex; align-items: center; gap: .8rem; color: var(--muted); margin: 1.2rem 0; font-size: .95rem; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+label { display: block; font-weight: 700; margin-bottom: .4rem; }
+input[type="email"] { width: 100%; font: inherit; padding: .75rem .9rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink); }
+input[type="email"][aria-invalid="true"] { border-color: var(--danger); }
+.msg { min-height: 1.4rem; margin-top: .6rem; font-size: .95rem; }
+.msg.error { color: var(--danger); }
+.msg.ok { color: #067647; }
+.auth-card .btn-primary { width: 100%; margin-top: .6rem; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 860px) {
+  .hero .wrap, .philosophy, .two-col, .auth { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .pillars { grid-template-columns: 1fr; }
+  .auth-side { min-height: 40vh; gap: 2rem; }
+}
+@media (max-width: 520px) {
+  .program-list { grid-template-columns: 1fr; }
+  .brand-org { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bar { animation: none; }
+}
+
+/* ---------- Tambahan: badge & kartu prinsip ---------- */
+.badge { display: inline-block; margin: 0 0 1.1rem; padding: .35rem .9rem; border-radius: 999px; background: #fff3d6; color: #6b4600; font-size: .95rem; }
+.hero-art { position: relative; }
+.hero-art .principle { margin: 1rem 0 0; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font-size: 1.05rem; }
+.hero-art .principle span { display: block; font-size: .88rem; color: var(--muted); margin-bottom: .15rem; }
